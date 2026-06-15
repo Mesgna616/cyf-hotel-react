@@ -3,12 +3,13 @@ import React, { useState, useEffect } from "react";
 const CustomerProfile = props => {
   const [customer, setCustomer] = useState("");
   useEffect(() => {
+    if (!props.id) return;
     fetch(`https://cyf-react.glitch.me/customers/${props.id}`)
       .then(res => res.json())
       .then(data => {
-        console.log(data);
         setCustomer(data);
-      });
+      })
+      .catch(() => setCustomer(""));
   }, [props.id]);
 
   return (
